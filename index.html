@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5º Aniversário do Léo - Aventura Espacial!</title>
+
+    <!-- Google Fonts para um visual divertido -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              title: ["Fredoka", "sans-serif"],
+              body: ["Quicksand", "sans-serif"],
+            },
+            colors: {
+              space: {
+                900: "#0B0B2A",
+                800: "#161644",
+                primary: "#FF3B3F", // Vermelho foguete
+                secondary: "#FFB800", // Amarelo estrela
+                accent: "#00E5FF", // Azul neon
+              },
+            },
+            animation: {
+              float: "float 3s ease-in-out infinite",
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-20px)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #0b0b2a;
+        background-image:
+          radial-gradient(
+            white,
+            rgba(255, 255, 255, 0.2) 2px,
+            transparent 40px
+          ),
+          radial-gradient(
+            white,
+            rgba(255, 255, 255, 0.15) 1px,
+            transparent 30px
+          ),
+          radial-gradient(
+            white,
+            rgba(255, 255, 255, 0.1) 2px,
+            transparent 40px
+          ),
+          radial-gradient(
+            rgba(255, 255, 255, 0.4),
+            rgba(255, 255, 255, 0.1) 2px,
+            transparent 30px
+          );
+        background-size:
+          550px 550px,
+          350px 350px,
+          250px 250px,
+          150px 150px;
+        background-position:
+          0 0,
+          40px 60px,
+          130px 270px,
+          70px 100px;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      .glass-card {
+        background: rgba(22, 22, 68, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Ocultar scrollbar mantendo a funcionalidade */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b0b2a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #161644;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #ff3b3f;
+      }
+    </style>
+  </head>
+  <body class="font-body text-gray-100 antialiased">
+    <!-- Navbar / Menu Fixo (Opcional, mas bom para navegação) -->
+    <nav
+      class="fixed w-full z-50 glass-card border-b-0 py-4 transition-all duration-300"
+      id="navbar"
+    >
+      <div
+        class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-center space-x-4 sm:space-x-8"
+      >
+        <a
+          href="#inicio"
+          class="text-sm sm:text-base font-bold text-space-secondary hover:text-white transition"
+          >Início</a
+        >
+        <a
+          href="#detalhes"
+          class="text-sm sm:text-base font-bold text-space-accent hover:text-white transition"
+          >Detalhes</a
+        >
+        <a
+          href="#cronograma"
+          class="text-sm sm:text-base font-bold text-space-secondary hover:text-white transition"
+          >Cronograma</a
+        >
+        <a
+          href="#rsvp"
+          class="text-sm sm:text-base font-bold text-space-primary hover:text-white transition"
+          >Confirmar</a
+        >
+      </div>
+    </nav>
+
+    <!-- Seção Hero (Início) -->
+    <header
+      id="inicio"
+      class="min-h-screen flex flex-col items-center justify-center relative pt-20 px-4 text-center"
+    >
+      <!-- Foguete Animado em SVG -->
+      <div class="animate-float mb-8">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#FF3B3F"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"
+            fill="#FFB800"
+            stroke="#FFB800"
+          />
+          <path
+            d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"
+            fill="#E2E8F0"
+            stroke="#E2E8F0"
+          />
+          <path
+            d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"
+            fill="#FF3B3F"
+            stroke="#FF3B3F"
+          />
+          <path
+            d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"
+            fill="#FF3B3F"
+            stroke="#FF3B3F"
+          />
+          <circle cx="15" cy="9" r="2" fill="#0B0B2A" stroke="#0B0B2A" />
+        </svg>
+      </div>
+
+      <h2
+        class="font-title text-2xl sm:text-3xl text-space-secondary mb-2 tracking-wide uppercase"
+      >
+        Você está convidado!
+      </h2>
+      <h1
+        class="font-title text-5xl sm:text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-space-primary via-space-secondary to-space-primary mb-6 drop-shadow-lg leading-tight p-2"
+      >
+        Missão: <br class="sm:hidden" />
+        5 Anos do Léo
+      </h1>
+      <p class="text-lg sm:text-2xl mb-10 max-w-2xl text-gray-300">
+        Prepare seu traje espacial e junte-se a nós para uma aventura
+        inesquecível pelo espaço sideral!
+      </p>
+
+      <a
+        href="#detalhes"
+        class="bg-space-primary hover:bg-red-600 text-white font-bold text-lg sm:text-xl py-4 px-8 rounded-full transition-transform transform hover:scale-105 shadow-[0_0_20px_rgba(255,59,63,0.5)]"
+      >
+        Iniciar Contagem Regressiva
+      </a>
+    </header>
+
+    <!-- Seção de Detalhes -->
+    <section id="detalhes" class="py-20 px-4 relative z-10">
+      <div class="container mx-auto max-w-5xl">
+        <div class="text-center mb-16">
+          <h3 class="font-title text-4xl sm:text-5xl text-space-accent mb-4">
+            Coordenadas da Missão
+          </h3>
+          <p class="text-xl text-gray-400">
+            Tudo que você precisa saber para o lançamento.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Data -->
+          <div
+            class="glass-card rounded-3xl p-8 text-center transform transition duration-300 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(0,229,255,0.3)]"
+          >
+            <div
+              class="bg-space-800 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6 border-2 border-space-accent"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-10 h-10 text-space-accent"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <h4 class="font-title text-2xl mb-2 text-white">Data Estelar</h4>
+            <p class="text-xl text-gray-300 font-semibold">15 de Maio, 2026</p>
+            <p class="text-gray-400 mt-2">Sábado Mágico</p>
+          </div>
+
+          <!-- Hora -->
+          <div
+            class="glass-card rounded-3xl p-8 text-center transform transition duration-300 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(255,184,0,0.3)]"
+          >
+            <div
+              class="bg-space-800 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6 border-2 border-space-secondary"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-10 h-10 text-space-secondary"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            </div>
+            <h4 class="font-title text-2xl mb-2 text-white">Lançamento</h4>
+            <p class="text-xl text-gray-300 font-semibold">14:00 às 18:00</p>
+            <p class="text-gray-400 mt-2">
+              Chegue no horário para a decolagem!
+            </p>
+          </div>
+
+          <!-- Local -->
+          <div
+            class="glass-card rounded-3xl p-8 text-center transform transition duration-300 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(255,59,63,0.3)]"
+          >
+            <div
+              class="bg-space-800 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6 border-2 border-space-primary"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-10 h-10 text-space-primary"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+            </div>
+            <h4 class="font-title text-2xl mb-2 text-white">Estação Léo</h4>
+            <p class="text-xl text-gray-300 font-semibold">Espaço Via Láctea</p>
+            <p class="text-gray-400 mt-2">
+              Rua das Estrelas Cadentes, 404 - Bairro do Sol
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cronograma -->
+    <section id="cronograma" class="py-20 px-4 bg-space-800/50">
+      <div class="container mx-auto max-w-4xl">
+        <div class="text-center mb-16">
+          <h3 class="font-title text-4xl sm:text-5xl text-space-secondary mb-4">
+            Roteiro da Aventura
+          </h3>
+          <p class="text-xl text-gray-400">
+            Prepare-se para muita diversão intergaláctica.
+          </p>
+        </div>
+
+        <div
+          class="relative border-l-4 border-space-accent/30 ml-4 sm:ml-auto sm:mr-auto sm:w-full sm:max-w-3xl"
+        >
+          <!-- Item 1 -->
+          <div
+            class="mb-10 ml-8 sm:ml-0 flex sm:items-center flex-col sm:flex-row relative"
+          >
+            <div
+              class="absolute -left-[41px] sm:left-1/2 sm:-ml-[22px] bg-space-900 border-4 border-space-accent w-10 h-10 rounded-full flex items-center justify-center z-10"
+            >
+              <div class="w-3 h-3 bg-space-accent rounded-full"></div>
+            </div>
+            <div class="sm:w-1/2 sm:pr-12 sm:text-right mb-2 sm:mb-0">
+              <h4 class="font-title text-2xl text-space-accent">
+                14:00 - Embarque
+              </h4>
+            </div>
+            <div class="sm:w-1/2 sm:pl-12">
+              <div class="glass-card p-4 rounded-2xl inline-block w-full">
+                <p class="text-gray-300">
+                  Chegada dos astronautas, boas-vindas e credenciamento espacial
+                  com pintura facial.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div
+            class="mb-10 ml-8 sm:ml-0 flex sm:items-center flex-col sm:flex-row relative"
+          >
+            <div
+              class="absolute -left-[41px] sm:left-1/2 sm:-ml-[22px] bg-space-900 border-4 border-space-secondary w-10 h-10 rounded-full flex items-center justify-center z-10"
+            >
+              <div class="w-3 h-3 bg-space-secondary rounded-full"></div>
+            </div>
+            <div
+              class="sm:w-1/2 sm:pr-12 sm:text-right mb-2 sm:mb-0 sm:order-1 order-none"
+            >
+              <div
+                class="glass-card p-4 rounded-2xl inline-block w-full sm:text-right text-left"
+              >
+                <p class="text-gray-300">
+                  Oficinas de slime alienígena, caça aos meteoros e muita
+                  brincadeira na área kids.
+                </p>
+              </div>
+            </div>
+            <div class="sm:w-1/2 sm:pl-12 sm:order-2 order-none">
+              <h4 class="font-title text-2xl text-space-secondary">
+                15:00 - Missões & Brincadeiras
+              </h4>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div
+            class="mb-10 ml-8 sm:ml-0 flex sm:items-center flex-col sm:flex-row relative"
+          >
+            <div
+              class="absolute -left-[41px] sm:left-1/2 sm:-ml-[22px] bg-space-900 border-4 border-space-primary w-10 h-10 rounded-full flex items-center justify-center z-10"
+            >
+              <div class="w-3 h-3 bg-space-primary rounded-full"></div>
+            </div>
+            <div class="sm:w-1/2 sm:pr-12 sm:text-right mb-2 sm:mb-0">
+              <h4 class="font-title text-2xl text-space-primary">
+                17:00 - Reabastecimento
+              </h4>
+            </div>
+            <div class="sm:w-1/2 sm:pl-12">
+              <div class="glass-card p-4 rounded-2xl inline-block w-full">
+                <p class="text-gray-300">
+                  Hora do Parabéns! Bolo lunar, docinhos estelares e entrega das
+                  lembrancinhas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP / Confirmação -->
+    <section id="rsvp" class="py-20 px-4 relative">
+      <div class="container mx-auto max-w-2xl">
+        <div
+          class="glass-card rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden"
+        >
+          <!-- Decoração de fundo -->
+          <div
+            class="absolute -top-20 -right-20 w-64 h-64 bg-space-primary/20 rounded-full blur-3xl"
+          ></div>
+          <div
+            class="absolute -bottom-20 -left-20 w-64 h-64 bg-space-accent/20 rounded-full blur-3xl"
+          ></div>
+
+          <div class="text-center mb-10 relative z-10">
+            <h3 class="font-title text-4xl sm:text-5xl text-white mb-2">
+              Confirme sua Presença
+            </h3>
+            <p class="text-gray-300">
+              Por favor, avise-nos até o dia 05 de Maio para prepararmos o
+              combustível certo!
+            </p>
+          </div>
+
+          <form id="rsvpForm" class="space-y-6 relative z-10">
+            <div>
+              <label
+                class="block text-space-accent font-semibold mb-2 ml-1"
+                for="name"
+                >Nome do Comandante (Responsável)</label
+              >
+              <input
+                type="text"
+                id="name"
+                required
+                placeholder="Digite seu nome completo"
+                class="w-full bg-space-900/50 border border-gray-600 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-space-accent focus:ring-1 focus:ring-space-accent transition"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label
+                  class="block text-space-secondary font-semibold mb-2 ml-1"
+                  for="adults"
+                  >Qtd. Adultos</label
+                >
+                <input
+                  type="number"
+                  id="adults"
+                  min="1"
+                  max="10"
+                  value="1"
+                  required
+                  class="w-full bg-space-900/50 border border-gray-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-space-secondary focus:ring-1 focus:ring-space-secondary transition text-center"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-space-primary font-semibold mb-2 ml-1"
+                  for="kids"
+                  >Qtd. Crianças</label
+                >
+                <input
+                  type="number"
+                  id="kids"
+                  min="0"
+                  max="10"
+                  value="1"
+                  required
+                  class="w-full bg-space-900/50 border border-gray-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-space-primary focus:ring-1 focus:ring-space-primary transition text-center"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                class="block text-gray-300 font-semibold mb-2 ml-1"
+                for="message"
+                >Alguma restrição alimentar? (Opcional)</label
+              >
+              <textarea
+                id="message"
+                rows="2"
+                placeholder="Ex: Alergia a amendoim..."
+                class="w-full bg-space-900/50 border border-gray-600 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-gradient-to-r from-space-primary to-orange-500 hover:from-red-600 hover:to-red-500 text-white font-bold text-xl py-4 px-8 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg mt-4 flex items-center justify-center space-x-2"
+            >
+              <span>Confirmar Embarque</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+                />
+              </svg>
+            </button>
+          </form>
+
+          <!-- Mensagem de Sucesso (Invisível inicialmente) -->
+          <div
+            id="successMessage"
+            class="hidden absolute inset-0 bg-space-800/95 backdrop-blur-md flex-col items-center justify-center z-20 text-center p-8"
+          >
+            <div
+              class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mb-6 animate-bounce shadow-[0_0_20px_rgba(34,197,94,0.5)]"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-10 w-10 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="3"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </div>
+            <h3 class="font-title text-3xl text-white mb-2">
+              Assento Garantido!
+            </h3>
+            <p class="text-gray-300 text-lg">
+              Sua presença foi confirmada. Mal podemos esperar para celebrar com
+              você!
+            </p>
+            <button
+              onclick="
+                document
+                  .getElementById('successMessage')
+                  .classList.add('hidden')
+              "
+              class="mt-8 text-sm text-gray-400 hover:text-white underline"
+            >
+              Enviar outra resposta
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer
+      class="border-t border-white/10 py-8 text-center text-gray-500 bg-space-900 mt-10"
+    >
+      <p class="font-title text-xl text-gray-400 mb-2">Léo faz 5!</p>
+      <p class="text-sm">Feito com 💫 e muita alegria.</p>
+    </footer>
+
+    <!-- Lógica do Formulário e Efeitos -->
+    <script>
+      // Interceptar envio do formulário
+      document
+        .getElementById("rsvpForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault(); // Impede o recarregamento da página
+
+          // Aqui você conectaria com o WhatsApp ou um banco de dados real.
+          // Por enquanto, mostramos a mensagem de sucesso bonitinha.
+          const btn = e.target.querySelector('button[type="submit"]');
+          const originalText = btn.innerHTML;
+
+          // Efeito de carregamento
+          btn.innerHTML =
+            '<svg class="animate-spin h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+
+          setTimeout(() => {
+            document
+              .getElementById("successMessage")
+              .classList.remove("hidden");
+            document.getElementById("successMessage").classList.add("flex");
+            btn.innerHTML = originalText; // Reseta o botão
+            e.target.reset(); // Limpa o formulário
+          }, 1000);
+        });
+
+      // Efeito simples de transparência na navbar ao rolar a página
+      window.addEventListener("scroll", () => {
+        const nav = document.getElementById("navbar");
+        if (window.scrollY > 50) {
+          nav.classList.add("shadow-lg");
+        } else {
+          nav.classList.remove("shadow-lg");
+        }
+      });
+    </script>
+  </body>
+</html>
